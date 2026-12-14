@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat of Life Entertainment — Concept C · Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efe6; --paper2:#ebe4d7; --ink:#141210; --ink2:#4a4540; --line:rgba(20,18,16,.14);
+  --red:#e4472b; --blue:#2f4bd8; --sage:#8aa58a; --butter:#f2c94c;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Inter Tight',system-ui,sans-serif;
+  --ease:cubic-bezier(.65,0,.35,1); --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1360px,93vw);margin-inline:auto}
+.mono{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* intro curtain */
+.curtain{position:fixed;inset:0;background:var(--ink);z-index:200;display:grid;place-items:center;animation:lift 1s 1.1s var(--ease) forwards}
+.curtain span{font-family:var(--serif);font-style:italic;color:var(--paper);font-size:clamp(2rem,5vw,4rem);opacity:0;animation:fadein .6s .2s forwards}
+@keyframes lift{to{transform:translateY(-100%)}}
+@keyframes fadein{to{opacity:1}}
+
+/* NAV */
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;background:rgba(244,239,230,.86);backdrop-filter:blur(12px)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.top nav{display:flex;gap:1.8rem;font-size:.9rem;font-weight:500}
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--red);transform:scaleX(0);transition:transform .4s var(--out);transform-origin:left}
+.top nav a:hover::after{transform:scaleX(1)}
+.brand{font-family:var(--serif);font-size:1.7rem;letter-spacing:-.01em;display:flex;align-items:center;gap:.5rem}
+.brand i{font-style:italic;color:var(--red)}
+.top .right{display:flex;justify-content:flex-end;gap:1rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.4rem;border-radius:100px;font-weight:600;font-size:.88rem;border:1.5px solid var(--ink);transition:all .35s var(--out);cursor:pointer;font-family:var(--sans);background:none}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--red);border-color:var(--red)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.burger{display:none;background:none;border:0;cursor:pointer;justify-self:end}
+
+/* HERO */
+.hero{padding:4.5rem 0 3rem}
+.hero-meta{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:1.2rem;color:var(--ink2)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.6rem,13vw,13.5rem);line-height:.86;letter-spacing:-.04em;margin-top:2.5rem}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:inline-block;transform:translateY(105%);animation:up 1.2s var(--out) forwards}
+.hero h1 .l:nth-child(1)>span{animation-delay:1.5s}
+.hero h1 .l:nth-child(2)>span{animation-delay:1.62s}
+.hero h1 .l:nth-child(3)>span{animation-delay:1.74s}
+@keyframes up{to{transform:none}}
+.hero h1 em{color:var(--red)}
+.hero h1 .ind{padding-left:14vw}
+.inline-pill{display:inline-block;width:1.6em;height:.78em;border-radius:1em;vertical-align:.04em;margin:0 .08em;overflow:hidden;position:relative;background:var(--blue)}
+.inline-pill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--butter) 0 6%,transparent 6% 12%);animation:slide 3s linear infinite;opacity:.9;mask:linear-gradient(transparent 20%,#000 20% 80%,transparent 80%)}
+@keyframes slide{to{transform:translateX(12%)}}
+.hero-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem;margin-top:3.5rem;align-items:end}
+.hero-foot p{font-size:1.15rem;color:var(--ink2);max-width:34ch}
+.seal{justify-self:end;width:150px;height:150px;position:relative;display:grid;place-items:center}
+.seal svg{position:absolute;inset:0;animation:rot 18s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.seal b{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:var(--paper);font-size:1.4rem;transition:transform .5s var(--out)}
+.seal:hover b{transform:scale(1.15) rotate(-45deg)}
+
+/* poster strip */
+.posters{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:1rem;margin-top:4rem}
+.poster{aspect-ratio:3/4;border-radius:6px;position:relative;overflow:hidden;padding:1.3rem;display:flex;flex-direction:column;justify-content:space-between;transition:transform .7s var(--out)}
+.poster:hover{transform:translateY(-10px) rotate(-1deg)}
+.poster .mono{opacity:.8}
+.poster h3{font-family:var(--serif);font-size:clamp(1.8rem,2.8vw,2.8rem);line-height:.95;font-weight:400}
+.p1{background:var(--ink);color:var(--paper)}
+.p1 .film{position:absolute;inset:22% 10% 32%;border:1.5px solid var(--paper);border-radius:4px;display:grid;place-items:center}
+.p1 .film::before,.p1 .film::after{content:"";position:absolute;left:-1.5px;right:-1.5px;height:10px;background:repeating-linear-gradient(90deg,var(--paper) 0 8px,transparent 8px 16px)}
+.p1 .film::before{top:-16px}.p1 .film::after{bottom:-16px}
+.p1 .film i{width:0;height:0;border-left:26px solid var(--red);border-block:16px solid transparent;margin-left:8px}
+.p2{background:var(--red);color:var(--paper)}
+.p2 .circ{position:absolute;width:85%;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--paper);right:-25%;top:18%}
+.p2 .circ::after{content:"";position:absolute;inset:22%;border-radius:50%;background:var(--butter);mix-blend-mode:multiply}
+.p3{background:var(--butter)}
+.p3 .bars{position:absolute;left:1.3rem;right:1.3rem;bottom:28%;top:30%;display:flex;align-items:flex-end;gap:6px}
+.p3 .bars i{flex:1;background:var(--ink);border-radius:2px;animation:bb 1.6s ease-in-out infinite alternate}
+@keyframes bb{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.p3 .bars i{transform-origin:bottom}
+.p4{background:var(--blue);color:var(--paper)}
+.p4 .grid{position:absolute;inset:24% 1.3rem 30%;background-image:linear-gradient(rgba(244,239,230,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(244,239,230,.35) 1px,transparent 1px);background-size:20% 25%}
+.p4 .grid::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:100%;background:linear-gradient(to top right,transparent 49%,var(--butter) 49.5% 50.5%,transparent 51%)}
+
+/* SECTION */
+section{padding:clamp(6rem,11vw,10rem) 0}
+.sec-label{display:grid;grid-template-columns:1fr 3fr;gap:2rem;border-top:1.5px solid var(--ink);padding-top:1.2rem;margin-bottom:4rem}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,6.5vw,6.2rem);line-height:.95;letter-spacing:-.03em}
+.h2 em{color:var(--red)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 3fr;gap:2rem}
+.about .text{font-family:var(--serif);font-size:clamp(1.8rem,3.3vw,3rem);line-height:1.12;letter-spacing:-.01em}
+.about .text u{text-decoration:none;background:linear-gradient(var(--butter),var(--butter)) no-repeat 0 85%/0% 35%;transition:background-size 1.2s var(--out)}
+.about .in u,.about.in u{background-size:100% 35%}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);margin-top:5rem;gap:1rem}
+.num{background:var(--paper2);border-radius:6px;padding:1.6rem}
+.num b{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,5vw,4.6rem);line-height:1;display:block}
+.num span{font-size:.88rem;color:var(--ink2)}
+
+/* services accordion rows */
+.rows{border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line);cursor:pointer}
+.row-h{display:grid;grid-template-columns:90px 1fr auto;align-items:center;padding:1.8rem 0;gap:1rem}
+.row-h .mono{color:var(--ink2)}
+.row-h h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,4.4rem);line-height:1;letter-spacing:-.02em;transition:transform .5s var(--out),color .3s}
+.row:hover h3{transform:translateX(1.2rem)}
+.row .tog{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:1.4rem;transition:all .5s var(--out)}
+.row.open .tog{background:var(--ink);color:var(--paper);transform:rotate(45deg)}
+.row.open h3{color:var(--red);font-style:italic}
+.row-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--out)}
+.row.open .row-b{grid-template-rows:1fr}
+.row-b>div{overflow:hidden}
+.row-in{display:grid;grid-template-columns:90px 1.4fr 1fr;gap:1rem;padding-bottom:2.4rem}
+.row-in p{font-size:1.1rem;color:var(--ink2);max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;align-content:start}
+.tags span{border:1px solid var(--line);border-radius:100px;padding:.4rem .9rem;font-size:.82rem;background:var(--paper2)}
+
+/* music */
+.music{background:var(--ink);color:var(--paper)}
+.music .sec-label{border-color:var(--paper)}
+.music-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.record{aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#1d1b19 0 2px,#262320 2px 4px);position:relative;animation:rot 8s linear infinite;box-shadow:0 0 0 1px rgba(244,239,230,.1)}
+.record::before{content:"";position:absolute;inset:33%;border-radius:50%;background:var(--red)}
+.record::after{content:"BLE · BLE · BLE · BLE ·";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;color:var(--paper);font-size:1.4rem}
+.record-wrap{position:relative;max-width:480px}
+.record-wrap .label{position:absolute;bottom:-1rem;left:-1rem;background:var(--butter);color:var(--ink);padding:1.2rem 1.4rem;border-radius:6px;transform:rotate(-4deg);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.record-wrap .label b{font-family:var(--serif);font-size:1.6rem;font-weight:400;display:block;line-height:1}
+.plist{columns:2;column-gap:2rem;margin:2rem 0 2.5rem}
+.plist li{list-style:none;padding:.8rem 0;border-bottom:1px solid rgba(244,239,230,.15);display:flex;justify-content:space-between;break-inside:avoid;font-weight:500}
+.plist li::after{content:"↗";opacity:.4}
+.music .btn{border-color:var(--paper);color:var(--paper)}
+.music .btn:hover{background:var(--paper);color:var(--ink)}
+
+/* proof */
+.bigquote{font-family:var(--serif);font-size:clamp(2rem,4.6vw,4.4rem);line-height:1.04;letter-spacing:-.02em;max-width:22ch}
+.bigquote em{color:var(--red)}
+.qby{margin-top:2rem;display:flex;gap:1rem;align-items:center}
+.qby .av{width:52px;height:52px;border-radius:50%;background:var(--red);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem}
+.smallq{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:5rem}
+.smallq div{border-top:1.5px solid var(--ink);padding-top:1.2rem}
+.smallq p{font-family:var(--serif);font-size:1.5rem;line-height:1.15;margin-bottom:1rem}
+.smallq span{font-size:.85rem;color:var(--ink2)}
+.logo-row{display:flex;flex-wrap:wrap;gap:1rem 3rem;margin-top:5rem;padding-top:2rem;border-top:1px solid var(--line);font-family:var(--serif);font-size:1.6rem;color:var(--ink2)}
+.logo-row span:nth-child(odd){font-style:italic}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem}
+.contact h2{font-size:clamp(3.4rem,9vw,8.5rem)}
+form{display:grid;gap:1.6rem;align-content:start}
+.field{display:grid;gap:.3rem}
+.field label{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.field input,.field select,.field textarea{background:none;border:0;border-bottom:1.5px solid var(--line);padding:.7rem 0;font:inherit;font-size:1.1rem;color:var(--ink);outline:none;transition:border-color .3s;border-radius:0}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{cursor:pointer}
+.chips input{display:none}
+.chips span{display:inline-block;border:1.5px solid var(--ink);border-radius:100px;padding:.45rem 1rem;font-size:.88rem;transition:all .25s}
+.chips input:checked+span{background:var(--ink);color:var(--paper)}
+.offices{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.offices div{background:var(--paper2);border-radius:6px;padding:1.3rem}
+.offices b{font-family:var(--serif);font-size:1.6rem;font-weight:400;display:block}
+.offices span{font-size:.85rem;color:var(--ink2)}
+
+footer{background:var(--ink);color:var(--paper);padding:4rem 0 2rem;overflow:hidden}
+footer .huge{font-family:var(--serif);font-size:clamp(4rem,17vw,17rem);line-height:.85;letter-spacing:-.04em;white-space:nowrap}
+footer .huge em{color:var(--red)}
+footer .fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(244,239,230,.2);font-size:.85rem;opacity:.75}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--out),transform 1s var(--out)}
+.rv.in{opacity:1;transform:none}
+.concept-tag{position:fixed;left:1rem;bottom:1rem;z-index:60;font-size:.72rem;font-weight:700;background:var(--ink);color:var(--paper);padding:.55rem .95rem;border-radius:100px}
+
+@media (max-width:960px){
+  .top .wrap{grid-template-columns:1fr auto}
+  .top nav,.top .right .btn-line{display:none}
+  .top .right{display:none}
+  .burger{display:block}
+  .top.open nav{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--paper);padding:1.5rem 4vw;font-size:1.4rem;border-bottom:1px solid var(--line)}
+  .brand{order:-1}
+  .hero h1 .ind{padding-left:0}
+  .hero-foot{grid-template-columns:1fr;gap:1.5rem}
+  .seal{justify-self:start;width:120px;height:120px}
+  .posters{grid-template-columns:1fr 1fr}
+  .sec-label,.about{grid-template-columns:1fr}
+  .numbers{grid-template-columns:1fr 1fr}
+  .row-h{grid-template-columns:50px 1fr auto}
+  .row-in{grid-template-columns:1fr}
+  .music-grid,.contact{grid-template-columns:1fr;gap:3rem}
+  .smallq,.offices{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.curtain{display:none}.hero h1 .l>span{transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><span>feel the beat.</span></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <nav>
+      <a href="#about">About</a><a href="#services">Services</a><a href="#music">Music</a><a href="#proof">Clients</a>
+    </nav>
+    <a href="#" class="brand">Beat <i>of</i> Life</a>
+    <div class="right"><span class="mono" style="color:var(--ink2)">+91 91177 00231</span><a href="#contact" class="btn btn-ink">Start a project</a></div>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('top').classList.toggle('open')"><svg width="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18M3 15h18"/></svg></button>
+  </div>
+</header>
+
+<section class="hero" style="padding-top:2.5rem">
+  <div class="wrap">
+    <div class="hero-meta mono"><span>Digital Production &amp; Entertainment</span><span>Vol. 11 — Est. 2015</span><span>Delhi / Patna / Giridih</span></div>
+    <h1>
+      <span class="l"><span>Stories with</span></span>
+      <span class="l ind"><span>a <em>pulse</em> <span class="inline-pill" aria-hidden="true"></span> for</span></span>
+      <span class="l"><span>brands &amp; artists.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <p>We're a complete digital production &amp; entertainment company — making films, identities, campaigns and music releases that people remember.</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap"><a href="#services" class="btn btn-ink">See what we do →</a><a href="#music" class="btn btn-line">Release music</a></div>
+      <a href="#contact" class="seal" aria-label="Contact us">
+        <svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-60 0a60 60 0 1 1 120 0a60 60 0 1 1-120 0"/></defs><text font-family="Inter Tight" font-size="12.5" font-weight="600" letter-spacing="3.2"><textPath href="#c">LET'S TALK • BEAT OF LIFE • SINCE 2015 •</textPath></text></svg>
+        <b>↗</b>
+      </a>
+    </div>
+    <div class="posters">
+      <div class="poster p1 rv"><span class="mono">01 / Film</span><div class="film"><i></i></div><h3>Video &amp; Post</h3></div>
+      <div class="poster p2 rv"><span class="mono">02 / Design</span><div class="circ"></div><h3>Graphic<br>Design</h3></div>
+      <div class="poster p3 rv"><span class="mono">03 / Sound</span><div class="bars"></div><h3>Music<br>Distribution</h3></div>
+      <div class="poster p4 rv"><span class="mono">04 / Growth</span><div class="grid"></div><h3>Digital<br>Marketing</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:4rem">
+  <div class="wrap">
+    <div class="about rv">
+      <span class="mono">(About the studio)</span>
+      <p class="text">Founded in 2015 by Piyush Sagar, Beat of Life Entertainment is a production, post-production &amp; distribution company built on one idea — <u>every individual deserves a platform.</u> We support filmmakers, businesses and communities with integrated creative work that <u>helps them grow.</u></p>
+    </div>
+    <div class="numbers">
+      <div class="num rv"><b>2015</b><span>Year founded</span></div>
+      <div class="num rv"><b>03</b><span>Offices across India</span></div>
+      <div class="num rv"><b>10+</b><span>Streaming platforms</span></div>
+      <div class="num rv"><b>ASCI</b><span>Member, Advertising Standards Council</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-label rv"><span class="mono">(Services — 06)</span><h2 class="h2">A one-stop <em>studio</em><br>for every channel.</h2></div>
+    <div class="rows">
+      <div class="row open rv"><div class="row-h"><span class="mono">01</span><h3>Video Production</h3><span class="tog">+</span></div><div class="row-b"><div><div class="row-in"><span></span><p>From shoot to final cut. Our trained, enthusiastic editors shape footage into brand films, reels and content that holds attention.</p><div class="tags"><span>Editing</span><span>Post-production</span><span>Film</span><span>Reels</span></div></div></div></div></div>
+      <div class="row rv"><div class="row-h"><span class="mono">02</span><h3>Graphic Design</h3><span class="tog">+</span></div><div class="row-b"><div><div class="row-in"><span></span><p>Designs that raise the standard of your business online — identities, social creatives, print and campaign visuals.</p><div class="tags"><span>Branding</span><span>Social</span><span>Print</span></div></div></div></div></div>
+      <div class="row rv"><div class="row-h"><span class="mono">03</span><h3>Digital Marketing</h3><span class="tog">+</span></div><div class="row-b"><div><div class="row-in"><span></span><p>Strategy centred on your growth — social media, search, paid and content working together to generate real leads.</p><div class="tags"><span>Social</span><span>SEO</span><span>PPC</span><span>Email</span><span>Lead gen</span></div></div></div></div></div>
+      <div class="row rv"><div class="row-h"><span class="mono">04</span><h3>Website Design</h3><span class="tog">+</span></div><div class="row-b"><div><div class="row-in"><span></span><p>Websites with a unique character — plus domains, hosting and professional email to keep everything running.</p><div class="tags"><span>Web design</span><span>Domains</span><span>Hosting</span><span>Email</span></div></div></div></div></div>
+      <div class="row rv"><div class="row-h"><span class="mono">05</span><h3>PR Agency</h3><span class="tog">+</span></div><div class="row-b"><div><div class="row-in"><span></span><p>Your brand is unique — PR that puts it in front of media, partners and the public.</p><div class="tags"><span>Media</span><span>Reputation</span><span>Campaigns</span></div></div></div></div></div>
+      <div class="row rv"><div class="row-h"><span class="mono">06</span><h3>Voice &amp; Words</h3><span class="tog">+</span></div><div class="row-b"><div><div class="row-in"><span></span><p>Voiceovers and content writing that give your brand a clear, confident voice.</p><div class="tags"><span>Voiceover</span><span>Copywriting</span><span>Scripts</span></div></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="music" id="music">
+  <div class="wrap">
+    <div class="sec-label rv"><span class="mono">(For artists)</span><h2 class="h2">Your song, on <em>every</em><br>platform that matters.</h2></div>
+    <div class="music-grid">
+      <div class="record-wrap rv"><div class="record"></div><div class="label"><span class="mono">Featured release</span><b>Chhathi Maai ke Bartiya</b></div></div>
+      <div class="rv">
+        <p style="font-size:1.2rem;opacity:.8;max-width:44ch">Start your musical journey with BLE. We sign a contract before we begin, publish your music worldwide and suggest a marketing strategy so your release finds its audience.</p>
+        <ul class="plist"><li>Spotify</li><li>JioSaavn</li><li>Wynk</li><li>YouTube</li><li>Apple Music</li><li>Amazon Music</li><li>Gaana</li><li>Hungama</li></ul>
+        <a href="#contact" class="btn">Release your music →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-label rv"><span class="mono">(In good company)</span><span></span></div>
+    <div class="rv">
+      <p class="bigquote">“<em>Innovative strategies</em> and creative campaigns — cutting-edge technology with captivating content.”</p>
+      <div class="qby"><span class="av">P</span><div><b>Shri Pashupati Kumar Paras</b><br><span style="color:var(--ink2);font-size:.9rem">Appreciation, Ministry of Food Processing Industries</span></div></div>
+    </div>
+    <div class="smallq">
+      <div class="rv"><p>Exquisite, precise work in design, web and digital marketing.</p><span>Deepak Dua — Film Critic, CineYatra.com</span></div>
+      <div class="rv"><p>Technical support for our news channel — highly recommended.</p><span>Abhishek Sahay — Chief Editor, City News</span></div>
+      <div class="rv"><p>Online classes IX–XII for Giridih students during Covid-19 closures.</p><span>With the Jharkhand Education Department</span></div>
+    </div>
+    <div class="logo-row rv"><span>Govt. of Jharkhand</span><span>City News</span><span>Hunar Haat</span><span>Lal Steel TMT</span><span>FISFA</span><span>Lotus Feet</span><span>Vrindavan Hotel</span><span>Mongia</span></div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-label rv"><span class="mono">(Contact)</span><span></span></div>
+    <div class="contact">
+      <div class="rv">
+        <h2 class="h2">Let's make<br>it <em>happen.</em></h2>
+        <p style="font-size:1.1rem;color:var(--ink2);margin-top:1.5rem;max-width:38ch">admin@beatoflife.in<br>+91 91177 00231 · WhatsApp available</p>
+        <div class="offices"><div><b>New Delhi</b><span>East of Kailash</span></div><div><b>Patna</b><span>Exhibition Rd, 800001</span></div><div><b>Giridih</b><span>Nagina Singh Rd, 815301</span></div></div>
+      </div>
+      <form class="rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you — we\'ll be in touch ✓'">
+        <div class="field"><label>I'm interested in</label>
+          <div class="chips">
+            <label><input type="checkbox" checked><span>Video</span></label><label><input type="checkbox"><span>Design</span></label><label><input type="checkbox"><span>Marketing</span></label><label><input type="checkbox"><span>Website</span></label><label><input type="checkbox"><span>PR</span></label><label><input type="checkbox"><span>Music release</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="n">Your name</label><input id="n" required></div>
+        <div class="field"><label for="e">Email or phone</label><input id="e" required></div>
+        <div class="field"><label for="m">Tell us about the project</label><textarea id="m" rows="3"></textarea></div>
+        <button class="btn btn-ink" style="justify-self:start">Send enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="huge">Beat <em>of</em> Life</div>
+    <div class="fl"><span>© 2026 Beat of Life Entertainment</span><span>Instagram · Facebook · LinkedIn · X · Pinterest</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<a class="concept-tag" href="../index.html">← Concept C · Editorial</a>
+
+<script>
+const bars=document.querySelector('.p3 .bars');
+for(let i=0;i<14;i++){const b=document.createElement('i');b.style.animationDelay=(-Math.random()*1.6)+'s';b.style.animationDuration=(.8+Math.random())+'s';bars.appendChild(b)}
+document.querySelectorAll('.row').forEach(r=>r.querySelector('.row-h').addEventListener('click',()=>{const o=r.classList.contains('open');document.querySelectorAll('.row').forEach(x=>x.classList.remove('open'));if(!o)r.classList.add('open')}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';io.observe(el)});
+document.querySelectorAll('.top nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('top').classList.remove('open')));
+</script>
+</body>
+</html>
